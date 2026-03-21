@@ -3,6 +3,7 @@ package com.microservice.address_app.controller;
 import com.microservice.address_app.response.AddressResponse;
 import com.microservice.address_app.service.AddressService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +20,8 @@ public class AddressController {
     @Autowired
     private AddressService addressService;
 
+    @Autowired
+    private Environment environment;
 
     @GetMapping
     public String getAddress() {
@@ -39,6 +42,8 @@ public class AddressController {
     @GetMapping("/employee/{eid}")
     public ResponseEntity<AddressResponse> getAddressByEmployeeId(@PathVariable int eid){
         AddressResponse response=addressService.getAddressByEmployeeId(eid);
+        String port =environment.getProperty("local.server.port");
+        System.out.println("PORT  : "+port);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }
